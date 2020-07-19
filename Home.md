@@ -16,9 +16,7 @@ sudo usermod -a -G docker ec2-user
 docker run --name mysql-standalone -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=test -e MYSQL_USER=sa -e MYSQL_PASSWORD=password -d mysql:5.6
 
 
-In the Spring Boot Application, use the same container name of the mysql instance in the 
-application.properties 
-***
+In the Spring Boot Application, use the same container name of the mysql instance in the application.properties
 
 spring.datasource.url = jdbc:mysql://mysql-standalone:3306/test
 
@@ -36,7 +34,10 @@ docker run -p 8086:8086 --name users-mysql --link mysql-standalone:mysql -d user
 
 
 docker exec -it mysql-standalone bash
+
 mysql -u sa -p
+
 show databases
+
 use test
 
