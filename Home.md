@@ -24,7 +24,7 @@ In the Spring Boot Application, use the same container name of the mysql instanc
 
 spring.datasource.url = jdbc:mysql://mysql-standalone:3306/test
 
-	Sample Dopcker File
+	Sample Docker File
 	-------------------
 	FROM openjdk:8
 	ADD ./users-mysql.jar users-mysql.jar
@@ -49,6 +49,7 @@ use test
 ***
 
 Alternative Approach using Network:
+----------------------------------
 
 docker network create my-net
 
@@ -61,15 +62,20 @@ docker run --name users-mysql --network my-net -p 8086:8086  -d users-mysql
 Alternative Approach using Docker-compose:
 -----------------------------------------
 Install docker-compose
+
 sudo curl -L "https://github.com/docker/compose/releases/download/1.26.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 
+
 Give Permissions
+
 sudo chmod +x /usr/local/bin/docker-compose
+
 
 docker-compose --version
 
+
 Create docker-compose.yml file in the current directory
---------------------------------------------------------
+
 
 version: "3"
 services:
