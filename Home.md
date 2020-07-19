@@ -41,3 +41,14 @@ show databases
 
 use test
 
+=============================================
+***
+
+Alternative Approach using Network:
+
+docker network create my-net
+
+docker run --name mysql-standalone --network my-net -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=test -e MYSQL_USER=sa -e MYSQL_PASSWORD=password -d mysql:5.6
+
+docker run --name users-mysql --network my-net -p 8086:8086  -d users-mysql
+
