@@ -68,6 +68,33 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 docker-compose --version
 
+Create docker-compose.yml file in the current directory
+--------------------------------------------------------
+
+version: "3"
+services:
+  users-mysql:
+    image: users-mysql
+    ports:
+      - "8086:8086"
+    networks:
+      - my-net
+    depends_on:
+      - mysql-standalone
+ 
+  mysql-standalone:
+    image: mysql:5.6
+    networks:
+      - my-net
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=test
+      - MYSQL_USER=sa
+      - MYSQL_PASSWORD=password
+
+networks:
+  my-net:
+--------------------------------------------------------
 docker-compose up -d
 
 
