@@ -76,7 +76,6 @@ docker-compose --version
 
 Create docker-compose.yml file in the current directory
 
-
 version: "3"
 services:
   users-mysql:
@@ -100,7 +99,9 @@ services:
 
 networks:
   my-net:
---------------------------------------------------------
+
+
+
 docker-compose up -d
 
 
