@@ -16,6 +16,10 @@ sudo usermod -a -G docker ec2-user
 docker run --name mysql-standalone -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=test -e MYSQL_USER=sa -e MYSQL_PASSWORD=password -d mysql:5.6
 
 
+***
+
+
+
 In the Spring Boot Application, use the same container name of the mysql instance in the application.properties
 
 spring.datasource.url = jdbc:mysql://mysql-standalone:3306/test
@@ -51,4 +55,19 @@ docker network create my-net
 docker run --name mysql-standalone --network my-net -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=test -e MYSQL_USER=sa -e MYSQL_PASSWORD=password -d mysql:5.6
 
 docker run --name users-mysql --network my-net -p 8086:8086  -d users-mysql
+
+
+***
+Alternative Approach using Docker-compose:
+-----------------------------------------
+Install docker-compose
+sudo curl -L "https://github.com/docker/compose/releases/download/1.26.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+
+Give Permissions
+sudo chmod +x /usr/local/bin/docker-compose
+
+docker-compose --version
+
+docker-compose up -d
+
 
